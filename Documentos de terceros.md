@@ -44,7 +44,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **codeSii**, código tributario del documento (String).
 - **emissionDate**, fecha de emisión del documento (Integer).
 - **number**, folio del documento (Integer).
-- **clientCode**, rut del cliente (String).
+- **clientCode**, ruc del cliente (String).
 - **clientActivity**, razón social del cliente (String).
 - **exemptAmount**, monto exento del documento (Float).
 - **netAmount**, monto neto del documento (Float).
@@ -68,7 +68,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **urlPdf**, url Pdf del documento (String).
 - **urlXml**, url Xml del Documento (String).
 - **fixedAssetAmount**, monto del activo fijo (Float).
-- **liquidationCode**, rut de liquidación (String).
+- **liquidationCode**, ruc de liquidación (String).
 - **commissionTotalNetAmount**, monto total neto de la comisión (Float).
 - **commissionTotalExemptAmount**, monto total exento de la comisión (Float).
 - **commissionTotalIvaAmount**, monto total iva de la comisión (Float).
@@ -86,7 +86,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *expand*, permite expandir instancias y colecciones.
 - *emissiondate*, filtra documentos por la fecha de emisión.
 - *codesii*, filtra por el código tributario del documento.
-- *clientcode*, permite filtrar por rut del cliente.
+- *clientcode*, permite filtrar por ruc del cliente.
 - *year*, permite filtrar por año del documento.
 - *month*, permite filtrar por mes del documento.
 

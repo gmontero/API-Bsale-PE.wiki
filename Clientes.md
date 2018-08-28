@@ -41,7 +41,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **id**, identificador único del cliente (Integer).
 - **firstName**, nombre del cliente (String).
 - **lastName**, apellido del cliente (String).
-- **code**, rut del cliente (String).
+- **code**, ruc del cliente (String).
 - **phone**, teléfono del cliente (String).
 - **company**, empresa del cliente (String).
 - **note**, una descripción del cliente (String).
@@ -73,7 +73,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *offset*, permite paginar los items de una respuesta JSON, por defecto el offset es 0.
 - *fields*, solo devolver atributos específicos de un recurso
 - *expand*, permite expandir instancias y colecciones.
-- *code*, Permite filtrar por rut del cliente.
+- *code*, Permite filtrar por ruc del cliente.
 - *firstname*, filtra los clientes por nombre.
 - *lastname*, filtra los clientes por apellido.
 - *email*, filtra los clientes por email.
@@ -479,7 +479,7 @@ Se debe enviar un Json con la siguiente estructura.
 ####Parametros
 
 - *clientid*, Permite filtrar por id del cliente.
-- *code*, Permite filtrar por rut del cliente.
+- *code*, Permite filtrar por ruc del cliente.
 - *comparisondate*, Permite separar los documentos vencidos de los por vencer, por defecto es la fecha del momento de la consulta.
 
 ####Ejemplos

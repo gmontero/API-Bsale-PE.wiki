@@ -262,7 +262,7 @@ Para las notas de crédito es obligatorio especificar el cliente.
   },
 }
 ```
-- **code**, Rut del cliente (String).
+- **code**, ruc del cliente (String).
 - **city**, Ciudad del cliente (String).
 - **company**, Razón social del cliente (String).
 - **district**, Distrito del cliente (String).

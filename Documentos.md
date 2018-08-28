@@ -129,7 +129,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *token*, filtra documentos por el token.
 - *documenttypeid*, filtra documentos por el tipo de documento.
 - *clientid*, filtra documentos por el cliente.
-- *clientcode*, filtra rut del cliente.
+- *clientcode*, filtra ruc del cliente.
 - *officeid*, filtra documentos por la sucursal.
 - *saleconditionid*, filtra documentos por la condición de venta.
 - *totalamount*, filtra documentos por el monto total.
