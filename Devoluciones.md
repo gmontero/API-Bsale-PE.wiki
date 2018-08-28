@@ -256,7 +256,7 @@ Para las notas de crédito es obligatorio especificar el cliente.
   "client": {
     "code": "1-9",
     "city": "Puerto Varas",
-    "district": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion"
   },
@@ -312,7 +312,7 @@ en el nodo **details** solo los detalles que van a cambiar de cantidad del docum
   "client": {
     "code": "1-9",
     "city": "Puerto Varas",
-    "district": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion"
   },

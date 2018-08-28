@@ -296,7 +296,7 @@ Se debe enviar un Json con la siguiente estructura.
 
 - *address*, permite filtrar por dirección (String).
 - *city*, permite filtrar por ciudad (String).
-- *district*, permite filtrar por comuna (String).
+- *district*, permite filtrar por distrito (String).
 - *state*, permite filtrar por estado (Boolean).
 
 ####Ejemplos

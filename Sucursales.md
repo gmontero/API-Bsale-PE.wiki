@@ -28,7 +28,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **latitude**, latitud de la sucursal (String).
 - **longitude**, longitud la sucursal (String).
 - **isVirtual**, indica si la sucursal estará disponible para trabajar en una pagina web No(0) o Si (1) (Boolean).
-- **district**, comuna de la sucursal (String).
+- **district**, distrito de la sucursal (String).
 - **city**, ciudad de la sucursal (String).
 - **zipCode**, código postas de la sucursal (String).
 - **costCenter**, centro de costo de la sucursal (String).
@@ -49,7 +49,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *address*, filtra por dirección dde las sucursales.
 - *country*, filtra por país de las sucursales.
 - *city*, filtra por ciudad de las sucursales.
-- *district*, filtra por comuna de las sucursales.
+- *district*, filtra por distrito de las sucursales.
 - *costcenter*, filtra centro de costo de las sucursales.
 - *state*, boolean (0 o 1) indica si las sucursales están activas(0) inactivas (1).
 
