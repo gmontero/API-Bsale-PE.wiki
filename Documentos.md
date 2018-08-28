@@ -853,7 +853,7 @@ En algunos documentos no es necesario agregar el cliente como en el caso de la b
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "district": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion",
     "email": "someemail@imaginex.cl"
@@ -863,7 +863,7 @@ En algunos documentos no es necesario agregar el cliente como en el caso de la b
 - **code**, Ruc del cliente (String).
 - **city**, Ciudad del cliente (String).
 - **company**, Razón social del cliente (String).
-- **district**, Comuna del cliente (String).
+- **district**, Distrito del cliente (String).
 - **activity**, Giro del cliente (String).
 - **address**, Dirección del cliente (String).
 - **email**, indica el correo electronico del cliente (String).
@@ -1070,7 +1070,7 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "district": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion"
   },
