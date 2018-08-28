@@ -18,7 +18,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 ## GET lista de códigos tributarios
 
-* `GET /v1/dte_codes.json` retornara todas los codigos tributarios.
+* `GET /v1/cpe_codes.json` retornara todas los codigos tributarios.
 
 ####Parametros
 
@@ -32,8 +32,8 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 ####Ejemplos
 
-* `GET /v1/dte_codes.json?limit=10&offset=0`
-* `GET /v1/dte_codes.json?fields=[name,code,state]`
+* `GET /v1/cpe_codes.json?limit=10&offset=0`
+* `GET /v1/cpe_codes.json?fields=[name,code,state]`
 
 ####Respuesta
 ```json
