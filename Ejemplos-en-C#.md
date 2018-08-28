@@ -88,7 +88,7 @@ namespace http_post_console_csharp
             cliente.code = "1-9";
             cliente.city = "Puerto Varas";
             cliente.company = "Compañia chilena de software Imaginex";
-            cliente.municipality = "Puerto Varas";
+            cliente.district = "Puerto Varas";
             cliente.activity = "Producción de software";
             cliente.address = "O'higgins 154";
 

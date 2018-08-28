@@ -18,7 +18,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "state": 0,
   "activity": "Sin Giro",
   "city": "",
-  "municipality": "",
+  "district": "",
   "address": "",
   "companyOrPerson": 0,
   "points": 113000,
@@ -52,7 +52,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **state**, estado del cliente indica si esta activo(0) o inactivo (1) (Boolean).
 - **activity**, giro del cliente (String).
 - **city**, ciudad del cliente (String).
-- **municipality**, comuna del cliente (String).
+- **district**, distrito del cliente (String).
 - **companyOrPerson**, indica si el cliente es persona natural o empresa (0)Persona o (1)Empresa (Boolean).
 - **points**, cantidad de puntos acumulados del cliente (Integer).
 - **pointsUpdated**, fecha de la última actualización de puntos (Integer).
@@ -113,7 +113,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "state": 1,
       "activity": "Sin Giro",
       "city": "",
-      "municipality": "",
+      "district": "",
       "address": "",
       "companyOrPerson": 0,
       "points": 0,
@@ -147,7 +147,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "state": 0,
       "activity": "Sin Giro",
       "city": "",
-      "municipality": "",
+      "district": "",
       "address": "",
       "companyOrPerson": 0,
       "points": 0,
@@ -198,7 +198,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "state": 0,
   "activity": "Sin Giro",
   "city": "",
-  "municipality": "",
+  "district": "",
   "address": "",
   "companyOrPerson": 0,
   "points": 113000,
@@ -296,14 +296,14 @@ Se debe enviar un Json con la siguiente estructura.
 
 - *address*, permite filtrar por dirección (String).
 - *city*, permite filtrar por ciudad (String).
-- *municipality*, permite filtrar por comuna (String).
+- *district*, permite filtrar por comuna (String).
 - *state*, permite filtrar por estado (Boolean).
 
 ####Ejemplos
 
 * `GET /v1/clients/55/addresses.json?address=la quebrada 1189`
 * `GET /v1/clients/55/addresses.json?city=santiago`
-* `GET /v1/clients/55/addresses.json?city=santiago&municipality=providencia`
+* `GET /v1/clients/55/addresses.json?city=santiago&district=providencia`
 * `GET /v1/clients/55/addresses.json?state=0`
 
 ```json
@@ -319,7 +319,7 @@ Se debe enviar un Json con la siguiente estructura.
       "addressName": "SUC 1",
       "address": "SOTERO SANZ 100",
       "city": "STGO",
-      "municipality": "PROVIDENCIA",
+      "district": "PROVIDENCIA",
       "state": 0
     },
     {
@@ -328,7 +328,7 @@ Se debe enviar un Json con la siguiente estructura.
       "addressName": "SUC 2",
       "address": "PEDRO DE VALDIVIA 200",
       "city": "STGO",
-      "municipality": "PROVIDENCIA",
+      "district": "PROVIDENCIA",
       "state": 0
     }
   ]
@@ -344,7 +344,7 @@ Se debe enviar un Json con la siguiente estructura.
   "addressName": "SUC 1",
   "address": "SOTERO SANZ 100",
   "city": "STGO",
-  "municipality": "PROVIDENCIA",
+  "district": "PROVIDENCIA",
   "state": 0
 }
 ```
@@ -359,7 +359,7 @@ Se debe enviar un Json con la siguiente estructura.
   "addressName": "SUC 3",
   "address": "NUNCIO MONSEÑOR SOTERO SANZ 100, OF. 401",
   "city": "STGO",
-  "municipality": "PROVIDENCIA"
+  "district": "PROVIDENCIA"
 }
 ```
 ####Respuesta
@@ -371,7 +371,7 @@ Se debe enviar un Json con la siguiente estructura.
     "addressName": "SUC 3",
     "address": "NUNCIO MONSEÑOR SOTERO SANZ 100, OF. 401",
     "city": "STGO",
-    "municipality": "PROVIDENCIA",
+    "district": "PROVIDENCIA",
     "state": 0
 }
 ```
@@ -386,7 +386,7 @@ Se debe enviar un Json con la siguiente estructura.
   "addressName": "SUC 4",
   "address": "OF. 401",
   "city": "STGO",
-  "municipality": "PROVIDENCIA"
+  "district": "PROVIDENCIA"
 }
 ```
 ####Respuesta
@@ -398,7 +398,7 @@ Se debe enviar un Json con la siguiente estructura.
     "addressName": "SUC 4",
     "address": "OF. 401",
     "city": "STGO",
-    "municipality": "PROVIDENCIA",
+    "district": "PROVIDENCIA",
     "state": 0
 }
 ```
@@ -414,7 +414,7 @@ Se debe enviar un Json con la siguiente estructura.
     "addressName": "SUC 4",
     "address": "OF. 401",
     "city": "STGO",
-    "municipality": "PROVIDENCIA",
+    "district": "PROVIDENCIA",
     "state": 1
 }
 ```
@@ -554,7 +554,7 @@ Se debe enviar un Json con la siguiente estructura.
 ```json
 {
   "facebook": "",
-  "municipality": "Las Condes",
+  "district": "Las Condes",
   "phone": "66287196",
   "activity": "Venta de ropa",
   "city": "Santiago",
@@ -576,7 +576,7 @@ También se pueden enviar atributos dinámicos al momento de crear el cliente
 ```json
 {
   "facebook": "",
-  "municipality": "Las Condes",
+  "district": "Las Condes",
   "phone": "66287196",
   "activity": "Venta de ropa",
   "city": "Santiago",
@@ -611,7 +611,7 @@ También se pueden enviar atributos dinámicos al momento de crear el cliente
   "twitter": "",
   "firstName": "Marcela",
   "id": 67,
-  "municipality": "Las Condes",
+  "district": "Las Condes",
   "maxCredit": 100000.0,
   "accumulatePoints":1,
   "note": "Cliente premiun",
@@ -637,7 +637,7 @@ Se debe enviar un Json con la siguiente estructura.
 {
   "id": "67",
   "facebook": "",
-  "municipality": "Puerto Montt",
+  "district": "Puerto Montt",
   "phone": "66287196",
   "activity": "Venta de ropa",
   "city": "Puerto Montt",
@@ -665,7 +665,7 @@ Se debe enviar un Json con la siguiente estructura.
   "twitter": "",
   "firstName": "Marcela",
   "id": 67,
-  "municipality": "Puerto Montt",
+  "district": "Puerto Montt",
   "maxCredit": 100000.0,
   "accumulatePoints":1,
   "note": "Cliente premiun",
@@ -702,7 +702,7 @@ Se debe enviar un Json con la siguiente estructura.
   "state": 1,
   "activity": "",
   "city": "Puerto Montt",
-  "municipality": "Puerto Montt",
+  "district": "Puerto Montt",
   "address": "Avda. Diego Portales 100",
   "companyOrPerson": 1,
   "sendDte": 0,

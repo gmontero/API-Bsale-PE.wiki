@@ -7,7 +7,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "id": 22,
   "shippingDate": 1370318400,
   "address": null,
-  "municipality": "",
+  "district": "",
   "city": "",
   "recipient": null,
   "state": 0,
@@ -32,7 +32,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **id**, identificador único del despacho (Integer).
 - **shippingDate**, fecha del despacho (Integer).
 - **address**, dirección del despacho (String).
-- **municipality**, comuna del despacho (String).
+- **district**, distrito del despacho (String).
 - **city**, ciudad del despacho (String).
 - **recipient**, destinatario del despacho (String).
 - **state**, estado del descuento indica si el descuento esta activo(0) o inactivo (1) (Boolean).
@@ -76,7 +76,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 22,
       "shippingDate": 1370318400,
       "address": null,
-      "municipality": "",
+      "district": "",
       "city": "",
       "recipient": null,
       "state": 0,
@@ -101,7 +101,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 23,
       "shippingDate": 1370318400,
       "address": null,
-      "municipality": "",
+      "district": "",
       "city": "",
       "recipient": null,
       "state": 0,
@@ -126,7 +126,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 24,
       "shippingDate": 1370318400,
       "address": null,
-      "municipality": "",
+      "district": "",
       "city": "",
       "recipient": null,
       "state": 0,
@@ -168,7 +168,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "id": 22,
   "shippingDate": 1370318400,
   "address": null,
-  "municipality": "",
+  "district": "",
   "city": "",
   "recipient": null,
   "state": 0,
@@ -241,7 +241,7 @@ Se debe enviar un Json con la siguiente estructura.
   "expirationDate": 1409149934,
   "emissionDate": 1409149934,
   "shippingTypeId": 6,
-  "municipality": "Puerto Varas",
+  "district": "Puerto Varas",
   "city": "Puerto Varas",
   "address": "la quebrada 1005",
   "declareSii": 1,
@@ -255,7 +255,7 @@ Se debe enviar un Json con la siguiente estructura.
     }
   ],
   "client": {
-    "municipality": "PUERTO MONTT",
+    "district": "PUERTO MONTT",
     "code": "13121776-5",
     "activity": "SERV. TELECOMUNICACIONES",
     "company": "JAIME ALTAMIRANO SOTO",
@@ -271,7 +271,7 @@ Se debe enviar un Json con la siguiente estructura.
     "href": "https://api.bsale.com.pe/v1/shippings/13526/details.json"
   },
   "recipient": "Andres Gallardo",
-  "municipality": "Puerto Varas",
+  "district": "Puerto Varas",
   "guide": {
     "id": "12642",
     "href": "https://api.bsale.com.pe/v1/documents/12642.json"
