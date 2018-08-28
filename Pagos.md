@@ -222,7 +222,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *fields*, solo devolver atributos específicos de un recurso
 - *expand*, permite expandir instancias y colecciones.
 - *recorddate*, Permite filtrar por fecha del pago.
-- *codesii*, Código documento basado en los identificadores del SII, pueden ser varios separados por coma.
+- *code*, Código documento basado en los identificadores de la SUNAT, pueden ser varios separados por coma.
 - *documentid*, filtra por documento.
 - *officeid*, filtra por sucursal.
 - *paymenttypeid*, filtra por forma de pago.
@@ -246,7 +246,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 1,
     "isCreditMemo": 0,
-    "codesii": "35",
+    "code": "35",
     "officeId": 1,
     "officeName": "Puerto Varas",
     "officeCostCenter": "",
@@ -265,7 +265,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 1,
     "isCreditMemo": 0,
-    "codesii": "39",
+    "code": "39",
     "officeId": 2,
     "officeName": "Los Angeles",
     "officeCostCenter": "",
@@ -284,7 +284,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 0,
     "isCreditMemo": 0,
-    "codesii": "35",
+    "code": "35",
     "officeId": 1,
     "officeName": "Puerto Varas",
     "officeCostCenter": "",
@@ -306,7 +306,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 0,
     "isCreditMemo": 0,
-    "codesii": "39",
+    "code": "39",
     "officeId": 2,
     "officeName": "Los Angeles",
     "officeCostCenter": "",
@@ -328,7 +328,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 1,
     "isCash": 0,
     "isCreditMemo": 0,
-    "codesii": "33",
+    "code": "33",
     "officeId": 1,
     "officeName": "Puerto Varas",
     "officeCostCenter": "",
@@ -347,7 +347,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 0,
     "isCreditMemo": 0,
-    "codesii": "39",
+    "code": "39",
     "officeId": 2,
     "officeName": "Los Angeles",
     "officeCostCenter": "",
@@ -373,7 +373,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     "isClientCredit": 0,
     "isCash": 0,
     "isCreditMemo": 0,
-    "codesii": "39",
+    "code": "39",
     "officeId": 2,
     "officeName": "Los Angeles",
     "officeCostCenter": "",

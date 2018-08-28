@@ -1096,7 +1096,7 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
         "number": 123,
         "referenceDate": 1407715200,
         "reason": "Orden de Compra 123",
-        "codeSii": 801
+        "code": 801
       }
   ],
   "dynamicAttributes": [
