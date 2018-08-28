@@ -1,0 +1,722 @@
+## Estructura JSON
+
+Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente estructura:
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/80.json",
+  "id": 80,
+  "firstName": "juanito",
+  "lastName": "mena",
+  "code": "",
+  "phone": "",
+  "company": "juanito mena",
+  "note": null,
+  "facebook": null,
+  "twitter": "",
+  "hasCredit": 1,
+  "maxCredit": "10000.0",
+  "state": 0,
+  "activity": "Sin Giro",
+  "city": "",
+  "municipality": "",
+  "address": "",
+  "companyOrPerson": 0,
+  "points": 113000,
+  "pointsUpdated": 1437577975,
+  "accumulatePoints":1,
+  "sendDte": 0,
+  "prestashopClienId": 0,
+  "contacts": {
+    "href": "https://api.bsale.com.pe/v1/clients/80/contacts.json"
+  },
+  "attributes": {
+    "href": "https://api.bsale.com.pe/v1/clients/80/attributes.json"
+  },
+  "addresses": {
+    "href": "https//api.bsale.com.pe/v1/clients/80/addresses.json"
+  }    
+}
+```
+- **href**, url del cliente (String).
+- **id**, identificador único del cliente (Integer).
+- **firstName**, nombre del cliente (String).
+- **lastName**, apellido del cliente (String).
+- **code**, rut del cliente (String).
+- **phone**, teléfono del cliente (String).
+- **company**, empresa del cliente (String).
+- **note**, una descripción del cliente (String).
+- **facebook**, facebook del cliente (String).
+- **twitter**, twitter del cliente.
+- **hasCredit**, indica si el cliente posee crédito No(0) o Si(1) (Boolean).
+- **maxCredit**, monto máximo de crédito del cliente (Float).
+- **state**, estado del cliente indica si esta activo(0) o inactivo (1) (Boolean).
+- **activity**, giro del cliente (String).
+- **city**, ciudad del cliente (String).
+- **municipality**, comuna del cliente (String).
+- **companyOrPerson**, indica si el cliente es persona natural o empresa (0)Persona o (1)Empresa (Boolean).
+- **points**, cantidad de puntos acumulados del cliente (Integer).
+- **pointsUpdated**, fecha de la última actualización de puntos (Integer).
+- **accumulatePoints**, indica si el cliente acumula puntos No(0) o Si(1) (Boolean).
+- **sendDte**, indica si al cliente se le envía el XML del DTE No(0) o Si(1) (Boolean).
+- **prestashopClienId**, identificador en prestashop (String).
+- **contacts**, nodo que indica la relación con los contactos del cliente.
+- **attributes**, nodo que indica la relación con los atributos adicionales de un cliente.
+- **addresses**, nodo que indica la relación con las direcciones adicionales de un cliente.
+
+## GET lista de clientes
+
+* `GET /v1/clients.json` retornara todos los clientes.
+
+####Parametros
+
+- *limit*, limita la cantidad de items de una respuesta JSON, por defecto el limit es 25, el máximo permitido es 50.
+- *offset*, permite paginar los items de una respuesta JSON, por defecto el offset es 0.
+- *fields*, solo devolver atributos específicos de un recurso
+- *expand*, permite expandir instancias y colecciones.
+- *code*, Permite filtrar por rut del cliente.
+- *firstname*, filtra los clientes por nombre.
+- *lastname*, filtra los clientes por apellido.
+- *email*, filtra los clientes por email.
+- *paymenttypeid*, recupera los clientes con forma de pago.
+- *salesconditionid*, recupera los clientes por la condición de venta.
+- *state*, boolean (0 o 1) indica si los clientes están activos(0) inactivos (1).
+
+####Ejemplos
+
+* `GET /v1/clients.json?limit=10&offset=0`
+* `GET /v1/clients.json?fields=[firstname,lastname]`
+* `GET /v1/clients.json?code=1-9`
+* `GET /v1/clients.json?paymenttypeid=1`
+* `GET /v1/clients.json?expand=[contacts,attributes,payment_type]`
+
+####Respuesta
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients.json",
+  "count": 112,
+  "limit": 25,
+  "offset": 0,
+  "items": [
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/65.json",
+      "id": 65,
+      "firstName": "a",
+      "lastName": "sa",
+      "code": "92.341.000-7",
+      "phone": "",
+      "company": "a sa",
+      "note": "",
+      "facebook": "",
+      "twitter": "",
+      "hasCredit": 1,
+      "maxCredit": "10000.0",
+      "state": 1,
+      "activity": "Sin Giro",
+      "city": "",
+      "municipality": "",
+      "address": "",
+      "companyOrPerson": 0,
+      "points": 0,
+      "pointsUpdated": "",
+      "accumulatePoints":0,
+      "sendDte": 0,
+      "prestashopClienId": 0,
+      "contacts": {
+        "href": "https://api.bsale.com.pe/v1/clients/65/contacts.json"
+      },
+      "attributes": {
+        "href": "https://api.bsale.com.pe/v1/clients/65/attributes.json"
+      },
+      "addresses": {
+        "href": "https//api.bsale.com.pe/v1/clients/65/addresses.json"
+      }     
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/102.json",
+      "id": 102,
+      "firstName": "Adriana",
+      "lastName": "Talhouk",
+      "code": "",
+      "phone": "",
+      "company": "Adriana Talhouk",
+      "note": null,
+      "facebook": null,
+      "twitter": "",
+      "hasCredit": 1,
+      "maxCredit": "10000.0",
+      "state": 0,
+      "activity": "Sin Giro",
+      "city": "",
+      "municipality": "",
+      "address": "",
+      "companyOrPerson": 0,
+      "points": 0,
+      "pointsUpdated": "",
+      "accumulatePoints":0,
+      "sendDte": 0,
+      "prestashopClienId": 0,
+      "contacts": {
+        "href": "https://api.bsale.com.pe/v1/clients/102/contacts.json"
+      },
+      "attributes": {
+        "href": "https://api.bsale.com.pe/v1/clients/102/attributes.json"
+      },
+      "addresses": {
+        "href": "https//api.bsale.com.pe/v1/clients/102/addresses.json"
+      }     
+    }
+  ]
+}
+```
+## GET único cliente
+
+* `GET /v1/clients/80.json` retornara un cliente específico.
+
+####Parametros
+
+- *expand*, permite expandir instancias y colecciones.
+
+####Ejemplos
+
+* `GET /v1/clients/80.json?expand=[contacts,payment_type]`
+
+####Respuesta
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/80.json",
+  "id": 80,
+  "firstName": "juanito",
+  "lastName": "mena",
+  "code": "",
+  "phone": "",
+  "company": "juanito mena",
+  "note": null,
+  "facebook": null,
+  "twitter": "",
+  "hasCredit": 1,
+  "maxCredit": "10000.0",
+  "state": 0,
+  "activity": "Sin Giro",
+  "city": "",
+  "municipality": "",
+  "address": "",
+  "companyOrPerson": 0,
+  "points": 113000,
+  "pointsUpdated": 1437577975,
+  "accumulatePoints":1,
+  "sendDte": 0,
+  "prestashopClienId": 0,
+  "contacts": {
+    "href": "https://api.bsale.com.pe/v1/clients/80/contacts.json"
+  },
+  "attributes": {
+    "href": "https://api.bsale.com.pe/v1/clients/80/attributes.json"
+  },
+  "addresses": {
+    "href": "https//api.bsale.com.pe/v1/clients/80/addresses.json"
+  }     
+}
+```
+## GET lista de contactos de un cliente
+
+* `GET /v1/clients/55/contacts.json`
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/4/contacts.json",
+  "count": 2,
+  "limit": 25,
+  "offset": 0,
+  "items": [
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/4/contacts/31.json",
+      "id": 31,
+      "firstName": "Andres",
+      "lastName": "Villanueva",
+      "phone": "2220936",
+      "email": "a.villanueva@gmail.cl"
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/4/contacts/32.json",
+      "id": 32,
+      "firstName": "Juana ",
+      "lastName": "Jeldres",
+      "phone": "2220928",
+      "email": "recepcion@gmail.cl"
+    }
+  ]
+}
+```
+## GET un único contacto de un cliente
+
+* `GET /v1/clients/4/contacts/31.json`
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/4/contacts/31.json",
+  "id": 31,
+  "firstName": "Andres",
+  "lastName": "Villanueva",
+  "phone": "2220936",
+  "email": "a.villanueva@gmail.cl"
+}
+```
+## POST un contacto de un cliente
+
+* `POST /v1/clients/55/contacts.json`
+
+Se debe enviar un Json con la siguiente estructura.
+```json
+{
+  "firstName": "Juan",
+  "lastName": "Matamala",
+  "phone": "966542311",
+  "email": "jmatamala@gmail.com"
+}
+```
+####Respuesta
+
+```json
+{
+    "href": "https://api.bsale.com.pe/v1/clients/55/contacts/1.json",
+    "id": 1,
+    "firstName": "Juan",
+    "lastName": "Matamala",
+    "phone": "966542311",
+    "email": "jmatamala@gmail.com"
+}
+```
+## DELETE un contacto de un cliente
+
+* `DELETE /v1/clients/55/contacts/1.json` elimina el contacto respondiendo un estado HTTP 204
+
+## GET lista de direcciones de un cliente
+
+* `GET /v1/clients/55/addresses.json`
+
+####Parámetros
+
+- *address*, permite filtrar por dirección (String).
+- *city*, permite filtrar por ciudad (String).
+- *municipality*, permite filtrar por comuna (String).
+- *state*, permite filtrar por estado (Boolean).
+
+####Ejemplos
+
+* `GET /v1/clients/55/addresses.json?address=la quebrada 1189`
+* `GET /v1/clients/55/addresses.json?city=santiago`
+* `GET /v1/clients/55/addresses.json?city=santiago&municipality=providencia`
+* `GET /v1/clients/55/addresses.json?state=0`
+
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/55/addresses.json",
+  "count": 2,
+  "limit": 25,
+  "offset": 0,
+  "items": [
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/55/addresses/8.json",
+      "id": 8,
+      "addressName": "SUC 1",
+      "address": "SOTERO SANZ 100",
+      "city": "STGO",
+      "municipality": "PROVIDENCIA",
+      "state": 0
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/clients/55/addresses/9.json",
+      "id": 9,
+      "addressName": "SUC 2",
+      "address": "PEDRO DE VALDIVIA 200",
+      "city": "STGO",
+      "municipality": "PROVIDENCIA",
+      "state": 0
+    }
+  ]
+}
+```
+## GET una única dirección de un cliente
+
+* `GET /v1/clients/55/addresses/8.json`
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/55/addresses/8.json",
+  "id": 8,
+  "addressName": "SUC 1",
+  "address": "SOTERO SANZ 100",
+  "city": "STGO",
+  "municipality": "PROVIDENCIA",
+  "state": 0
+}
+```
+
+## POST una dirección de un cliente
+
+* `POST /v1/clients/55/addresses.json`
+
+Se debe enviar un Json con la siguiente estructura.
+```json
+{
+  "addressName": "SUC 3",
+  "address": "NUNCIO MONSEÑOR SOTERO SANZ 100, OF. 401",
+  "city": "STGO",
+  "municipality": "PROVIDENCIA"
+}
+```
+####Respuesta
+
+```json
+{
+    "href": "https://api.bsale.com.pe/v1/clients/55/addresses/6.json",
+    "id": 6,
+    "addressName": "SUC 3",
+    "address": "NUNCIO MONSEÑOR SOTERO SANZ 100, OF. 401",
+    "city": "STGO",
+    "municipality": "PROVIDENCIA",
+    "state": 0
+}
+```
+
+## PUT una dirección de un cliente
+
+* `PUT /v1/clients/55/addresses/6.json`
+
+Se debe enviar un Json con la siguiente estructura.
+```json
+{
+  "addressName": "SUC 4",
+  "address": "OF. 401",
+  "city": "STGO",
+  "municipality": "PROVIDENCIA"
+}
+```
+####Respuesta
+
+```json
+{
+    "href": "https://api.bsale.com.pe/v1/clients/55/addresses/6.json",
+    "id": 6,
+    "addressName": "SUC 4",
+    "address": "OF. 401",
+    "city": "STGO",
+    "municipality": "PROVIDENCIA",
+    "state": 0
+}
+```
+## DELETE una dirección de un cliente
+
+* `DELETE /v1/clients/55/addresses/6.json` cambia el estado de una dirección.
+
+####Respuesta
+```json
+{
+    "href": "https://api.bsale.com.pe/v1/clients/55/addresses/6.json",
+    "id": 6,
+    "addressName": "SUC 4",
+    "address": "OF. 401",
+    "city": "STGO",
+    "municipality": "PROVIDENCIA",
+    "state": 1
+}
+```
+
+## GET atributos de un cliente
+
+* `GET /v1/clients/796/attributes.json`
+
+####Respuesta
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/796/attributes.json",
+  "count": 4,
+  "limit": 25,
+  "offset": 0,
+  "items": [
+    {
+      "href": "https://api.bsale.com.pe/v1/dynamic_attributes/44.json",
+      "id": 44,
+      "name": "Rubro",
+      "value": ""
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/dynamic_attributes/72.json",
+      "id": 72,
+      "name": "NOMBRE FANTASIA",
+      "value": ""
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/dynamic_attributes/73.json",
+      "id": 73,
+      "name": "wefcqwrevgrqebvqerbv",
+      "value": ""
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/dynamic_attributes/76.json",
+      "id": 76,
+      "name": "Número Cliente",
+      "value": ""
+    }
+  ]
+}
+```
+## GET cantidad de clientes
+
+* `GET /v1/clients/count.json` 
+
+####Parametros
+
+- *state*, permite filtrar por estado, activos (0) inactivos (1).
+
+####Respuesta
+```json
+{
+  "count": 66
+}
+```
+## GET documentos pendientes de pago
+
+* `GET /v1/clients/unpaid_documents.json`
+
+####Parametros
+
+- *clientid*, Permite filtrar por id del cliente.
+- *code*, Permite filtrar por rut del cliente.
+- *comparisondate*, Permite separar los documentos vencidos de los por vencer, por defecto es la fecha del momento de la consulta.
+
+####Ejemplos
+
+* `GET /v1/clients/unpaid_documents.json?code=7513098-8`
+* `GET /v1/clients/unpaid_documents.json?clientid=1`
+* `GET /v1/clients/unpaid_documents.json?comparisondate=1437436800`
+* `GET /v1/clients/unpaid_documents.json?code=7513098-8&comparisondate=1437436800`
+
+####Respuesta
+```json
+{
+  "overdueDebt": 40000,
+  "upcomingDebt": 30000,
+  "totalDebt": 70000,
+  "client": {
+    "href": "https://api.bsale.com.pe/v1/clients/1.json",
+    "id": 1,
+    "firstName": "Roberto",
+    "lastName": "",
+    "code": "7513098-8",
+    "company": "Roberto Mancilla"
+  },
+  "overdue_documents": [
+    {
+      "href": "https://api.bsale.com.pe/v1/documents/6514.json",
+      "id": 6514,
+      "name": "Factura Electronica",
+      "number": 123123123217,
+      "emissionDate": 1437436800,
+      "expirationDate": 1437436800,
+      "totalAmount": 20000,
+      "totalAmountOwed": 20000
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/documents/6515.json",
+      "id": 6515,
+      "name": "Factura Electronica",
+      "number": 123123123218,
+      "emissionDate": 1437436800,
+      "expirationDate": 1437436800,
+      "totalAmount": 20000,
+      "totalAmountOwed": 20000
+    }
+  ],
+  "upcoming_documents": [
+    {
+      "href": "https://api.bsale.com.pe/v1/documents/6520.json",
+      "id": 6520,
+      "name": "Factura Electronica",
+      "number": 123123123220,
+      "emissionDate": 1437523200,
+      "expirationDate": 1440201600,
+      "totalAmount": 30000,
+      "totalAmountOwed": 30000
+    }
+  ]
+}
+```
+- **overdueDebt**, deuda vencida (Float).
+- **upcomingDebt**, deuda por vencer (Float).
+- **totalDebt**, deuda total (Float).
+- **client**, nodo que indica el cliente al cual se le emitieron los documentos.
+- **overdue_documents**, nodo que indica los documentos vencidos.
+- **upcoming_documents**, nodo que indica los documentos por vencer.
+
+## POST un cliente
+
+* `POST /v1/clients.json`
+
+Se debe enviar un Json con la siguiente estructura.
+```json
+{
+  "facebook": "",
+  "municipality": "Las Condes",
+  "phone": "66287196",
+  "activity": "Venta de ropa",
+  "city": "Santiago",
+  "maxCredit": 100000,
+  "hasCredit": 1,
+  "accumulatePoints":1,
+  "lastName": "Muñoz",
+  "note": "Cliente premiun",
+  "firstName": "Marcela",
+  "company": "Particular",
+  "address": "Los trigales 372",
+  "email": "mmunoz@.email.cl",
+  "twitter": "",
+  "code": "2-7"
+}
+```
+
+También se pueden enviar atributos dinámicos al momento de crear el cliente
+```json
+{
+  "facebook": "",
+  "municipality": "Las Condes",
+  "phone": "66287196",
+  "activity": "Venta de ropa",
+  "city": "Santiago",
+  "maxCredit": 100000,
+  "hasCredit": 1,
+  "accumulatePoints":1,
+  "lastName": "Muñoz",
+  "note": "Cliente premiun",
+  "firstName": "Marcela",
+  "company": "Particular",
+  "address": "Los trigales 372",
+  "email": "mmunoz@.email.cl",
+  "twitter": "",
+  "code": "2-7",
+  "dynamicAttributes": [
+    {
+      "description": "21/03/1983",
+      "dynamicAttributeId": 24
+    }
+  ]
+}
+```
+####Respuesta
+```json
+{
+  "companyOrPerson": 0,
+  "address": "Los trigales 372",
+  "lastName": "Muñoz",
+  "sendDte": 0,
+  "city": "Santiago",
+  "state": 0,
+  "twitter": "",
+  "firstName": "Marcela",
+  "id": 67,
+  "municipality": "Las Condes",
+  "maxCredit": 100000.0,
+  "accumulatePoints":1,
+  "note": "Cliente premiun",
+  "phone": "66287196",
+  "contacts": {
+    "href": "https://api.bsale.com.pe/v1/clients/67/contacts.json"
+  },
+  "prestashopClienId": 0,
+  "activity": "Venta de ropa",
+  "hasCredit": 1,
+  "facebook": "",
+  "company": "Particular",
+  "code": "2-7",
+  "href": "https://api.bsale.com.pe/v1/clients/67.json"
+}
+```
+## PUT un cliente
+
+* `PUT /v1/clients/67.json`
+
+Se debe enviar un Json con la siguiente estructura.
+```json
+{
+  "id": "67",
+  "facebook": "",
+  "municipality": "Puerto Montt",
+  "phone": "66287196",
+  "activity": "Venta de ropa",
+  "city": "Puerto Montt",
+  "maxCredit": 100000,
+  "hasCredit": 1,
+  "lastName": "Muñoz",
+  "note": "Cliente premiun",
+  "firstName": "Marcela",
+  "company": "Particular",
+  "address": "Los trigales 372",
+  "email": "mmunoz@.email.cl",
+  "twitter": "",
+  "accumulatePoints":1,
+}
+```
+####Respuesta
+```json
+{
+  "companyOrPerson": 0,
+  "address": "Los trigales 372",
+  "lastName": "Muñoz",
+  "sendDte": 0,
+  "city": "Puerto Montt",
+  "state": 0,
+  "twitter": "",
+  "firstName": "Marcela",
+  "id": 67,
+  "municipality": "Puerto Montt",
+  "maxCredit": 100000.0,
+  "accumulatePoints":1,
+  "note": "Cliente premiun",
+  "phone": "66287196",
+  "contacts": {
+    "href": "https://api.bsale.com.pe/v1/clients/67/contacts.json"
+  },
+  "prestashopClienId": 0,
+  "activity": "Venta de ropa",
+  "hasCredit": 1,
+  "facebook": "",
+  "company": "Particular",
+  "code": "2-7",
+  "href": "https://api.bsale.com.pe/v1/clients/67.json"
+}
+```
+## DELETE un cliente
+
+* `DELETE /v1/clients/30.json` cambia el estado del cliente.
+```json
+{
+  "href": "https://api.bsale.com.pe/v1/clients/30.json",
+  "id": 30,
+  "firstName": "Andres",
+  "lastName": "Vasquez",
+  "code": "1-9",
+  "phone": "220800",
+  "company": "Servicios varios",
+  "note": "",
+  "facebook": "",
+  "twitter": "",
+  "hasCredit": 1,
+  "maxCredit": "9100",
+  "state": 1,
+  "activity": "",
+  "city": "Puerto Montt",
+  "municipality": "Puerto Montt",
+  "address": "Avda. Diego Portales 100",
+  "companyOrPerson": 1,
+  "sendDte": 0,
+  "prestashopClienId": 0,
+  "payment_type": {
+    "href": "https://api.bsale.com.pe/v1/payment_types/2.json",
+    "id": "2"
+  },
+  "sale_condition": {
+    "href": "https://api.bsale.com.pe/v1/sale_conditions/1.json",
+    "id": "2"
+  },
+  "contacts": {
+    "href": "https://api.bsale.com.pe/v1/clients/30/contacts.json"
+  }
+}
+```
