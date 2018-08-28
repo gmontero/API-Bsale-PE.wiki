@@ -829,9 +829,9 @@ se debe enviar un JSON con la siguiente estructura:
 - **expirationDate**, Fecha vencimiento del documento, se envía en formato GMT (Integer).
 - **declare**, Si se desea declarar el documento a la SUNAT se envía 1, en caso contrario un 0 (Boolean).
 
-[tipo de documento]:https://github.com/gmontero/API-Bsale/wiki/Tipos-de-documento
-[sucursal]:https://github.com/gmontero/API-Bsale/wiki/Sucursales
-[lista de precio]:https://github.com/gmontero/API-Bsale/wiki/Listas-de-precio
+[tipo de documento]:https://github.com/gmontero/API-Bsale-PE/wiki/Tipos-de-documento
+[sucursal]:https://github.com/gmontero/API-Bsale-PE/wiki/Sucursales
+[lista de precio]:https://github.com/gmontero/API-Bsale-PE/wiki/Listas-de-precio
 
 Es posible que puedas asociar un vendedor diferente al que hace la petición para crear el documento, para eso debes enviar el atributo sellerId, con el id vendedor en Bsale.
 ```json
@@ -989,8 +989,8 @@ es decir no se envía el id de la [variante] y el atributo "comment" contiene el
 
 Es **muy importante** que se envíen los **impuestos** por cada detalle, de lo contrario el documento saldrá exento.
 
-[variante]:https://github.com/gmontero/API-Bsale/wiki/Variantes
-[impuestos]:https://github.com/gmontero/API-Bsale/wiki/Impuestos
+[variante]:https://github.com/gmontero/API-Bsale-PE/wiki/Variantes
+[impuestos]:https://github.com/gmontero/API-Bsale-PE/wiki/Impuestos
 
 #### Pagos asociados al documento (opcional)
 Se pueden especificar los pagos asociados al documento, se requiere un nodo similar a:
@@ -1013,7 +1013,7 @@ de lo contrario Bsale detectara la [forma de pago] por defecto y asignara el mon
 - **recordDate**, Fecha en la cual se realizo el pago del documento, se envía en formato GMT (Integer).
 - **salesConditionId**, Id de la condición de pago que se asocia con la forma de pago.
 
-[forma de pago]:https://github.com/gmontero/API-Bsale/wiki/Formas-de-pago
+[forma de pago]:https://github.com/gmontero/API-Bsale-PE/wiki/Formas-de-pago
 
 #### Referencias de documentos (opcional)
 Se pueden enviar referencias par aun documento como ordenes de compra, guías de despacho etc. Se requiere un nodo similar a:
@@ -1034,7 +1034,7 @@ Se pueden enviar referencias par aun documento como ordenes de compra, guías de
 - **reason**, Razón del documento (String).
 - **code**, [Código tributario] del documento de referencia (Integer).
 
-[Código tributario]:https://github.com/gmontero/API-Bsale/wiki/C%C3%B3digos-tributarios
+[Código tributario]:https://github.com/gmontero/API-Bsale-PE/wiki/C%C3%B3digos-tributarios
 
 #### Atributos dinámicos (opcional)
 En el caso de necesitar agregar atributos adicionales al documento, se necesita un nodo similar a:
@@ -1055,7 +1055,7 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
 - **description**, Valor del atributo  (String).
 - **dynamicAttributeId**, Id de la [atributo dinámico] (Integer).
 
-[atributo dinámico]:https://github.com/gmontero/API-Bsale/wiki/Atributos-din%C3%A1micos
+[atributo dinámico]:https://github.com/gmontero/API-Bsale-PE/wiki/Atributos-din%C3%A1micos
 
 #### Ejemplo de estructura JSON
 ```json

@@ -245,9 +245,9 @@ Para crear una devolución y su respectiva nota da crédito se debe enviar un JS
 - **editTexts**, Si la devolución corresponde a una corrección de texto (por forma) se envía 1, en caso contrario 0 (Boolean).
 - **type**, Indica como se va a devolver el dinero del [documento], 0 para devolución dinero, 1 para forma pago nueva venta, 2 para abono linea de crédito (Integer).
 
-[tipo de documento]:https://github.com/gmontero/API-Bsale/wiki/Tipos-de-documento
-[sucursal]:https://github.com/gmontero/API-Bsale/wiki/Sucursales
-[documento]:https://github.com/gmontero/API-Bsale/wiki/Documentos
+[tipo de documento]:https://github.com/gmontero/API-Bsale-PE/wiki/Tipos-de-documento
+[sucursal]:https://github.com/gmontero/API-Bsale-PE/wiki/Sucursales
+[documento]:https://github.com/gmontero/API-Bsale-PE/wiki/Documentos
 
 #### Cliente de la devolución
 Para las notas de crédito es obligatorio especificar el cliente.
@@ -284,7 +284,7 @@ Para las notas de crédito es obligatorio especificar el cliente.
 - **documentDetailId**, Id del [detalle del documento] original que se va a devolver (Integer).
 - **quantity**, Cantidad a devolver (Float).
 - **unitValue**, Valor unitario neto del detalle (String).
-[detalle del documento]:https://github.com/gmontero/API-Bsale/wiki/Documentos#get-un-detalle-de-un-documento
+[detalle del documento]:https://github.com/gmontero/API-Bsale-PE/wiki/Documentos#get-un-detalle-de-un-documento
 
 #### Tres clases de la devolución
 - Si se desea crear una devolución para corregir información, se debe enviar el **editTexts** en 1 y el **priceAdjustment** en 0, ademas de enviar
@@ -378,7 +378,7 @@ Para anular una devolución y generar la nota de débito correspondiente se debe
 - **declareSii**, Si se desea declarar la nota de débito al servicio de impuestos internos se envía 1, en caso contrario un 0 (Boolean).
 - **number**, Es el folio de la nota de débito, si no se envía tomara el siguiente numero disponible (Integer)
 
-[tipo de documento]:https://github.com/gmontero/API-Bsale/wiki/Tipos-de-documento
+[tipo de documento]:https://github.com/gmontero/API-Bsale-PE/wiki/Tipos-de-documento
 
 ####Respuesta
 ```json
