@@ -5,7 +5,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/third_party_documents/38.json",
   "id": 38,
-  "codeSii": "34",
+  "code": "34",
   "emissionDate": 1330657200,
   "number": 1179981,
   "clientCode": "89862200-2",
@@ -41,7 +41,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ```
 - **href**, url del documento (String).
 - **id**, identificador único del documento (Integer).
-- **codeSii**, código tributario del documento (String).
+- **code**, código tributario del documento (String).
 - **emissionDate**, fecha de emisión del documento (Integer).
 - **number**, folio del documento (Integer).
 - **clientCode**, ruc del cliente (String).
@@ -85,7 +85,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *fields*, solo devolver atributos específicos de un recurso
 - *expand*, permite expandir instancias y colecciones.
 - *emissiondate*, filtra documentos por la fecha de emisión.
-- *codesii*, filtra por el código tributario del documento.
+- *code*, filtra por el código tributario del documento.
 - *clientcode*, permite filtrar por ruc del cliente.
 - *year*, permite filtrar por año del documento.
 - *month*, permite filtrar por mes del documento.
@@ -95,7 +95,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 * `GET /v1/third_party_documents.json?limit=10&offset=0`
 * `GET /v1/third_party_documents.json?fields=[emissiondate,number,totalAmount]`
 * `GET /v1/third_party_documents.json?year=2014`
-* `GET /v1/third_party_documents.json?codesii=31`
+* `GET /v1/third_party_documents.json?code=31`
 
 ####Respuesta
 ```json
@@ -108,7 +108,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     {
       "href": "https://api.bsale.com.pe/v1/third_party_documents/38.json",
       "id": 38,
-      "codeSii": "34",
+      "code": "34",
       "emissionDate": 1330657200,
       "number": 1179981,
       "clientCode": "89862200-2",
@@ -144,7 +144,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     {
       "href": "https://api.bsale.com.pe/v1/third_party_documents/39.json",
       "id": 39,
-      "codeSii": "34",
+      "code": "34",
       "emissionDate": 1330657200,
       "number": 1180016,
       "clientCode": "89862200-2",
@@ -180,7 +180,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     {
       "href": "https://api.bsale.com.pe/v1/third_party_documents/40.json",
       "id": 40,
-      "codeSii": "34",
+      "code": "34",
       "emissionDate": 1330657200,
       "number": 1179882,
       "clientCode": "89862200-2",
@@ -225,7 +225,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/third_party_documents/38.json",
   "id": 38,
-  "codeSii": "34",
+  "code": "34",
   "emissionDate": 1330657200,
   "number": 1179981,
   "clientCode": "89862200-2",

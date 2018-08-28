@@ -7,7 +7,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "id": 1,
   "name": "NOTA VENTA",
   "initialNumber": 1,
-  "codeSii": "",
+  "code": "",
   "isElectronicDocument": 0,
   "breakdownTax": 1,
   "use": 0,
@@ -30,7 +30,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **id**, identificador único del tipo de documento (Integer).
 - **name**, nombre del del tipo de documento (String).
 - **initialNumber**, folio inicial del tipo de documento (Integer).
-- **codeSii**, código tributario del tipo de documento (String).
+- **code**, código tributario del tipo de documento (String).
 - **isElectronicDocument**, indica si el tipo de documento es electrónico No(0) o Si(1) (Boolean).
 - **breakdownTax**, indica si el tipo de documento desglosa impuesto No(0) o Si(1) (Boolean).
 - **use**, indica si el uso que se le da al tipo de documento venta(0), devolución(1), despacho(2), liquidación(3) (Integer),
@@ -59,7 +59,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *fields*, solo devolver atributos específicos de un recurso
 - *expand*, permite expandir instancias y colecciones.
 - *name*, Permite filtrar por nombre del tipo de documento.
-- *codesii*, filtra por el código tributario del tipo de documento (String).
+- *code*, filtra por el código tributario del tipo de documento (String).
 - *ledgeraccount*, filtra por la cuenta contable del tipo de documento.
 - *booktypeid*, filtra por el tipo de libro que pertenece (Integer).
 - *iselectronicdocument*, permite filtrar si el tipo de documento es electrónico No(0) o Si(1) (Boolean).
@@ -69,9 +69,9 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ####Ejemplos
 
 * `GET /v1/document_types.json?limit=10&offset=0`
-* `GET /v1/document_types.json?fields=[codesii,ledgeraccount,state]`
+* `GET /v1/document_types.json?fields=[code,ledgeraccount,state]`
 * `GET /v1/document_types.json?expand=[book_type]`
-* `GET /v1/document_types.json?codesii=33`
+* `GET /v1/document_types.json?code=33`
 
 ####Respuesta
 ```json
@@ -86,7 +86,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 2,
       "name": "FACTURA EXENTA O NO AFECTA ELECTRONICA",
       "initialNumber": 1,
-      "codeSii": "34",
+      "code": "34",
       "isElectronicDocument": 1,
       "breakdownTax": 1,
       "use": 0,
@@ -113,7 +113,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 3,
       "name": "NOTA CREDITO ELECTRONICA",
       "initialNumber": 43,
-      "codeSii": "61",
+      "code": "61",
       "isElectronicDocument": 1,
       "breakdownTax": 1,
       "use": 1,
@@ -140,7 +140,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "id": 1,
       "name": "NOTA VENTA",
       "initialNumber": 1,
-      "codeSii": "",
+      "code": "",
       "isElectronicDocument": 0,
       "breakdownTax": 1,
       "use": 0,
@@ -180,7 +180,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "id": 1,
   "name": "NOTA VENTA",
   "initialNumber": 1,
-  "codeSii": "",
+  "code": "",
   "isElectronicDocument": 0,
   "breakdownTax": 1,
   "use": 0,
@@ -220,15 +220,15 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 ####Parametros
 
-- *codesii*, filtra por el código tributario del tipo de documento (String).
+- *code*, filtra por el código tributario del tipo de documento (String).
 - *documenttypeid*, filtra por el identificador del tipo de documento (Integer).
 - *nextnumber*, filtra por el próximo folio que se desea utilizar (integer).
 
 ####Ejemplos
 
-* `GET /v1/document_types/caf.json?codesii=33`
+* `GET /v1/document_types/caf.json?code=33`
 * `GET /v1/document_types/caf.json?documenttypeid=1`
-* `GET /v1/document_types/caf.json?codesii=33&nextnumber=51`
+* `GET /v1/document_types/caf.json?code=33&nextnumber=51`
 
 ####Respuesta
 ```json
@@ -256,12 +256,12 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 ####Parametros
 
-- *codesii*, filtra por el código tributario del tipo de documento (String).
+- *code*, filtra por el código tributario del tipo de documento (String).
 - *documenttypeid*, filtra por el identificador del tipo de documento (Integer).
 
 ####Ejemplos
 
-* `GET /v1/document_types/number_availables.json?codesii=33`
+* `GET /v1/document_types/number_availables.json?code=33`
 * `GET /v1/document_types/number_availables.json?documenttypeid=1`
 
 ####Respuesta
