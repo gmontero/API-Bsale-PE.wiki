@@ -99,7 +99,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - **state**, estado del documento indica si el documento esta activo(0) o inactivo (1) (Boolean).
 - **urlXml**, respaldo del documento electrónico (String).
 - **address**, dirección del documento (String).
-- **municipality**, comuna del documento (String).
+- **district**, distrito del documento (String).
 - **city**, ciudad del documento (String).
 - **informed**, indica si el documento fue informado a la SUNAT, 0 es correcto, 1 es enviado, 2 es rechazado (Integer).
 - **responseMsg**, respuesta de la declaración del documento a la SUNAT en caso de ser electrónico (String).
@@ -143,7 +143,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 * `GET /v1/documents.json?fields=[number,totalAmount]`
 * `GET /v1/documents.json?number=53`
 * `GET /v1/documents.json?documenttypeid=1`
-* `GET /v1/documents.json?informedsii=0`
+* `GET /v1/documents.json?informed=0`
 * `GET /v1/documents.json?expand=[document_types,client,office]`
 * `GET /v1/documents.json?emissiondate=1309478400&expirationdate=1309478400&state=0`
 * `GET /v1/documents.json?emissiondaterange=[1414800000,1417391990]`
@@ -190,7 +190,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "state": 0,
       "urlXml": null,
       "address": null,
-      "municipality": null,
+      "district": null,
       "city": null,
       "informed": 1,
       "responseMsg": null,
@@ -250,7 +250,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "state": 0,
       "urlXml": null,
       "address": null,
-      "municipality": null,
+      "district": null,
       "city": null,
       "informed": 1,
       "responseMsg": null,
@@ -310,7 +310,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "state": 0,
       "urlXml": null,
       "address": "San Francisco 402, jj perez 7248",
-      "municipality": "Santiago",
+      "district": "Santiago",
       "city": "Santiago",
       "informed": 2,
       "responseMsg": null,
@@ -392,7 +392,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "state": 0,
   "urlXml": null,
   "address": "San Francisco 402, jj perez 7248",
-  "municipality": "Santiago",
+  "district": "Santiago",
   "city": "Santiago",
   "informed": 2,
   "responseMsg": null,
@@ -585,8 +585,8 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "referenceDate": 1407643200,
       "number": "123",
       "reason": "Orden de Compra 123",
-      "dte_code": {
-        "href": "https://api.bsale.com.pe/v1/dte_codes/20.json",
+      "cpe_code": {
+        "href": "https://api.bsale.com.pe/v1/cpe_codes/20.json",
         "id": "20"
       }
     },
@@ -596,8 +596,8 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "referenceDate": 1407643200,
       "number": "456",
       "reason": "Guia despacho 456",
-      "dte_code": {
-        "href": "https://api.bsale.com.pe/v1/dte_codes/15.json",
+      "cpe_code": {
+        "href": "https://api.bsale.com.pe/v1/cpe_codes/15.json",
         "id": "15"
       }
     }
@@ -614,8 +614,8 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
   "referenceDate": 1407643200,
   "number": "123",
   "reason": "Orden de Compra 123",
-  "dte_code": {
-    "href": "https://api.bsale.com.pe/v1/dte_codes/20.json",
+  "cpe_code": {
+    "href": "https://api.bsale.com.pe/v1/cpe_codes/20.json",
     "id": "20"
   }
 }
@@ -686,13 +686,10 @@ Entrega los costos asociados a una venta solo si los productos fueron despachado
 ####Parametros
 
 - *documentid*, filtra por el id del documento.
-- *number*, filtra documentos por el folio.
-- *codesii*, filtra documentos por el código tributario.
 
 ####Ejemplos
 
 * `GET /v1/documents/costs.json?documentid=145071`
-* `GET /v1/documents/costs.json?codesii=33&number=320`
 
 ```json
 {
@@ -822,7 +819,7 @@ se debe enviar un JSON con la siguiente estructura:
   "priceListId": 18,
   "emissionDate": 1407715200,
   "expirationDate": 1407715200,
-  "declareSii": 1
+  "declare": 1
 }
 ```
 - **documentTypeId**, Id del [tipo de documento] que indicara si es factura, boleta, nota de venta etc. (Integer).
@@ -830,48 +827,12 @@ se debe enviar un JSON con la siguiente estructura:
 - **priceListId**, Id de la [lista de precio] utilizada por el documento, si no es especificada se utilizara la lista de precio por defecto de la sucursal (Integer).
 - **emissionDate**, Fecha de emisión del documento, se envía en formato GMT (Integer).
 - **expirationDate**, Fecha vencimiento del documento, se envía en formato GMT (Integer).
-- **declareSii**, Si se desea declarar el documento al Servicio de impuestos internos se envía 1, en caso contrario un 0 (Boolean).
+- **declare**, Si se desea declarar el documento a la SUNAT se envía 1, en caso contrario un 0 (Boolean).
 
 [tipo de documento]:https://github.com/gmontero/API-Bsale/wiki/Tipos-de-documento
 [sucursal]:https://github.com/gmontero/API-Bsale/wiki/Sucursales
 [lista de precio]:https://github.com/gmontero/API-Bsale/wiki/Listas-de-precio
 
-Opcionalmente puedes utilizar el parámetro **codeSii** en vez de **documentTypeId** si conoces el código tributario del documento.
-```json
-{
-  "codeSii": 39,
-  "officeId": 1,
-  "priceListId": 18,
-  "emissionDate": 1407715200,
-  "expirationDate": 1407715200,
-  "declareSii": 1
-}
-```
-Si se necesita generar una liquidación de factura, se debe enviar el porcentaje de la comisión (commissionRate) junto al tipo de documento que se desea liquidar (commissionCodeSii).
-```json
-{
-  "codeSii": 39,
-  "officeId": 1,
-  "priceListId": 18,
-  "emissionDate": 1407715200,
-  "expirationDate": 1407715200,
-  "declareSii": 1,
-  "commissionRate": 20,
-  "commissionCodeSii": 33
-}
-```
-Si se necesita generar una factura de compra, puedes enviar el porcentaje de impuesto que deseas retener (percentageTaxWithheld) en este caso es 35%.
-```json
-{
-  "codeSii": 46,
-  "officeId": 1,
-  "priceListId": 18,
-  "emissionDate": 1407715200,
-  "expirationDate": 1407715200,
-  "declareSii": 1,
-  "percentageTaxWithheld": 35
-}
-```
 Es posible que puedas asociar un vendedor diferente al que hace la petición para crear el documento, para eso debes enviar el atributo sellerId, con el id vendedor en Bsale.
 ```json
 {
@@ -892,17 +853,17 @@ En algunos documentos no es necesario agregar el cliente como en el caso de la b
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "municipality": "comuna",
+    "district": "comuna",
     "activity": "giro",
     "address": "direccion",
     "email": "someemail@imaginex.cl"
   },
 }
 ```
-- **code**, Rut del cliente (String).
+- **code**, Ruc del cliente (String).
 - **city**, Ciudad del cliente (String).
 - **company**, Razón social del cliente (String).
-- **municipality**, Comuna del cliente (String).
+- **district**, Comuna del cliente (String).
 - **activity**, Giro del cliente (String).
 - **address**, Dirección del cliente (String).
 - **email**, indica el correo electronico del cliente (String).
@@ -927,7 +888,7 @@ Si el cliente es extranjero se debe enviar el atributo **isForeigner** en 1, por
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "municipality": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion",
     "email": "someemail@imaginex.cl",
@@ -942,7 +903,7 @@ Si necesitas que Bsale envié el documento al correo del cliente puedes agregar 
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "municipality": "comuna",
+    "district": "distrito",
     "activity": "giro",
     "address": "direccion",
     "email": "someemail@imaginex.cl",
@@ -967,7 +928,7 @@ En el caso de manejar tu stock con Bsale, el detalle tendría una estructura sim
   ]
 }
 ```
-En el caso de solo necesitar declarar documentos en el SII con Bsale, el detalle tendría una estructura similar a:
+En el caso de solo necesitar declarar documentos en a la SUNAT con Bsale, el detalle tendría una estructura similar a:
 ```json
 {
   "details": [
@@ -1063,7 +1024,7 @@ Se pueden enviar referencias par aun documento como ordenes de compra, guías de
         "number": 123,
         "referenceDate": 1407715200,
         "reason": "Orden de Compra 123",
-        "codeSii": 801
+        "code": 801
       }
   ],
 }
@@ -1071,7 +1032,7 @@ Se pueden enviar referencias par aun documento como ordenes de compra, guías de
 - **number**, Folio del documento de referencia (String).
 - **referenceDate**, Fecha del documento de referencia (Integer).
 - **reason**, Razón del documento (String).
-- **codeSii**, [Código tributario] del documento de referencia (Integer).
+- **code**, [Código tributario] del documento de referencia (Integer).
 
 [Código tributario]:https://github.com/gmontero/API-Bsale/wiki/C%C3%B3digos-tributarios
 
@@ -1103,13 +1064,13 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
   "officeId": 1,
   "emissionDate": 1407715200,
   "expirationDate": 1407715200,
-  "declareSii": 1,
+  "declare": 1,
   "priceListId": 18,
   "client": {
     "code": "1-9",
     "city": "Puerto Varas",
     "company": "Imaginex",
-    "municipality": "comuna",
+    "district": "comuna",
     "activity": "giro",
     "address": "direccion"
   },
@@ -1168,7 +1129,7 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
   },
   "urlXml": " ",
   "expirationDate": 1407643200,
-  "municipality": "puerto montt",
+  "district": "puerto montt",
   "netAmount": 53975.0,
   "totalAmount": 74486.0,
   "document_type": {
@@ -1186,61 +1147,6 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
   },
   "city": "puerto montt",
   "state": 0
-}
-```
-
-## PUT estado del SII
-
-* `PUT /v1/documents/set_sii_state.json`
-
-En caso de necesitar el cambio de estado que indica si el documento fue declarado en el SII, se debe enviar un json con la siguiente estructura:
-
-```json
-{
-   "id": 382,
-   "informedSii": 1
-}
-```
-####Respuesta
-```json
-{
-  "href": "https://api.bsale.com.pe/v1/documents/382.json",
-  "id": 382,
-  "emissionDate": 1350604800,
-  "expirationDate": 1350604800,
-  "number": 1,
-  "totalAmount": 14280.0,
-  "netAmount": 12000.0,
-  "taxAmount": 2280.0,
-  "exemptAmount": 0.0,
-  "urlTimbre": null,
-  "urlPublicView": "http://app.bsale.cl/view/2/439d299fb053",
-  "urlPdf": "http://app.bsale.cl/view/2/439d299fb053.pdf",
-  "token": "439d299fb053",
-  "state": 0,
-  "userId": 2,
-  "urlXml": null,
-  "address": null,
-  "municipality": null,
-  "city": null,
-  "informedSii": 1,
-  "document_type": {
-    "href": "https://api.bsale.com.pe/v1/document_types/1.json",
-    "id": "1"
-  },
-  "office": {
-    "href": "https://api.bsale.com.pe/v1/offices/2.json",
-    "id": "2"
-  },
-  "references": {
-    "href": "https://api.bsale.com.pe/v1/documents/382/references.json"
-  },
-  "document_taxes": {
-    "href": "https://api.bsale.com.pe/v1/documents/382/document_taxes.json"
-  },
-  "details": {
-    "href": "https://api.bsale.com.pe/v1/documents/382/details.json"
-  }
 }
 ```
 
