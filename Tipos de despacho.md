@@ -41,17 +41,25 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ```json
 {
   "href": "https://api.bsale.com.pe/v1/shipping_types.json",
-  "count": 9,
+  "count": 18,
   "limit": 25,
   "offset": 0,
   "items": [
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/12.json",
+      "id": 12,
+      "name": "Compra",
+      "code": 2,
+      "useDestinationOffice": 1,
+      "state": 1
+    },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/3.json",
       "id": 3,
       "name": "Consignaciones",
       "code": 3,
       "useDestinationOffice": 0,
-      "state": 0
+      "state": 1
     },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/4.json",
@@ -59,7 +67,15 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "name": "Entrega gratuita",
       "code": 4,
       "useDestinationOffice": 0,
-      "state": 0
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/16.json",
+      "id": 16,
+      "name": "Exportación",
+      "code": 9,
+      "useDestinationOffice": 0,
+      "state": 1
     },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/7.json",
@@ -67,13 +83,29 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "name": "Guía de devolución",
       "code": 7,
       "useDestinationOffice": 0,
-      "state": 0
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/15.json",
+      "id": 15,
+      "name": "Importación",
+      "code": 8,
+      "useDestinationOffice": 0,
+      "state": 1
     },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/1.json",
       "id": 1,
       "name": "Operación constituye venta",
       "code": 1,
+      "useDestinationOffice": 0,
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/18.json",
+      "id": 18,
+      "name": "Otros",
+      "code": 13,
       "useDestinationOffice": 0,
       "state": 0
     },
@@ -83,13 +115,29 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "name": "Otros traslados no venta",
       "code": 6,
       "useDestinationOffice": 0,
-      "state": 0
+      "state": 1
     },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/5.json",
       "id": 5,
-      "name": "Traslados internos",
+      "name": "Traslados internos (no constituye venta)",
       "code": 5,
+      "useDestinationOffice": 1,
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/14.json",
+      "id": 14,
+      "name": "Traslado emisor itinerante CP",
+      "code": 18,
+      "useDestinationOffice": 0,
+      "state": 0
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/13.json",
+      "id": 13,
+      "name": "Traslado entre establecimientos",
+      "code": 4,
       "useDestinationOffice": 1,
       "state": 0
     },
@@ -99,6 +147,22 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "name": "Traslado para exportación. (no venta)",
       "code": 8,
       "useDestinationOffice": 0,
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/17.json",
+      "id": 17,
+      "name": "Traslado a zona primaria",
+      "code": 19,
+      "useDestinationOffice": 0,
+      "state": 0
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/10.json",
+      "id": 10,
+      "name": "Venta",
+      "code": 1,
+      "useDestinationOffice": 0,
       "state": 0
     },
     {
@@ -107,13 +171,21 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
       "name": "Ventas por efectuar",
       "code": 2,
       "useDestinationOffice": 0,
-      "state": 0
+      "state": 1
     },
     {
       "href": "https://api.bsale.com.pe/v1/shipping_types/9.json",
       "id": 9,
       "name": "Venta para exportación",
       "code": 9,
+      "useDestinationOffice": 0,
+      "state": 1
+    },
+    {
+      "href": "https://api.bsale.com.pe/v1/shipping_types/11.json",
+      "id": 11,
+      "name": "Venta sujeta a confirmación del comprador",
+      "code": 14,
       "useDestinationOffice": 0,
       "state": 0
     }
@@ -127,11 +199,11 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ####Respuesta
 ```json
 {
-  "href": "https://api.bsale.com.pe/v1/shipping_types/6.json",
-  "id": 6,
-  "name": "Otros traslados no venta",
-  "code": 6,
-  "useDestinationOffice": 0,
-  "state": 0
+  "href": "https://api.bsale.com.pe/v1/shipping_types/12.json",
+  "id": 12,
+  "name": "Compra",
+  "code": 2,
+  "useDestinationOffice": 1,
+  "state": 1
 }
 ```
