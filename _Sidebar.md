@@ -152,8 +152,6 @@
   * [[GET lista de tipos de documento|Tipos-de-documento#wiki-get-lista-de-tipos-de-documento]]
   * [[GET único tipo de documento|Tipos-de-documento#wiki-get-un-tipo-de-documento]]
   * [[GET cantidad de tipos de documento|Tipos-de-documento#wiki-get-cantidad-de-tipos-de-documento]]
-  * [[GET caf actual|Tipos-de-documento#wiki-get-caf-actual-de-un-tipo-de-documento]]
-  * [[GET folios disponibles|Tipos-de-documento#wiki-get-folios-disponibles-de-un-tipo-de-documento]]
 * [[Tipos de producto]]
   * [[Estructura JSON|Tipos-de-producto#wiki-estructura-json]]
   * [[GET lista de tipos de producto|Tipos-de-producto#wiki-get-lista-de-tipos-de-producto]]
