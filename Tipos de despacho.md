@@ -3,18 +3,18 @@
 Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente estructura:
 ```json
 {
-  "href": "https://api.bsale.com.pe/v1/shipping_types/6.json",
-  "id": 6,
-  "name": "Otros traslados no venta",
-  "code": 6,
-  "useDestinationOffice": 0,
-  "state": 0
+|"href": "https://api.bsale.com.pe/v1/shipping_types/1.json",
+ "id": 1,
+ "name": "Operación constituye venta",
+ "code": 1,
+ "useDestinationOffice": 0,
+ "state": 1
 }
 ```
 - **href**, url del tipo de despacho (String).
 - **id**, identificador único del tipo de despacho (Integer).
 - **name**, nombre del tipo de despacho (String).
-- **code**, código sii del tipo de despacho (String).
+- **code**, código del tipo de despacho (String).
 - **useDestinationOffice**, indica si el tipo de despacho requiere una sucursal de destino No(0) o Si (1) (Boolean).
 - **state**, estado del tipo de despacho activo(0) o inactivo (1) (Boolean).
 
@@ -29,7 +29,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *fields*, solo devolver atributos específicos de un recurso
 - *expand*, permite expandir instancias y colecciones.
 - *name*, Permite filtrar por nombre tipo libro.
-- *code*, filtra por el código tributario del tipo de despacho.
+- *code*, filtra por el código del tipo de despacho.
 - *state*, boolean (0 o 1) indica si los tipos de libro están activos(0) inactivos(1).
 
 ####Ejemplos
@@ -194,7 +194,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ```
 ## GET un tipo de despacho
 
-* `GET /v1/shipping_types/6.json` retornara un tipo de despacho específico.
+* `GET /v1/shipping_types/12.json` retornara un tipo de despacho específico.
 
 ####Respuesta
 ```json
