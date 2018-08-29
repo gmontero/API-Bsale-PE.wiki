@@ -3,7 +3,7 @@
 Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente estructura:
 ```json
 {
-|"href": "https://api.bsale.com.pe/v1/shipping_types/1.json",
+ "href": "https://api.bsale.com.pe/v1/shipping_types/1.json",
  "id": 1,
  "name": "Operación constituye venta",
  "code": 1,
