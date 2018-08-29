@@ -5,9 +5,9 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/coins/1.json",
   "id": 1,
-  "name": "Peso Chileno",
-  "symbol": "$",
-  "decimals": 0,
+  "name": "Sol",
+  "symbol": "S/",
+  "decimals": 2,
   "totalRound": 0
 }
 ```
@@ -40,36 +40,20 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 ####Respuesta
 ```json
 {
-  "href": "https://api.bsale.com.pe/v1/coins.json",
-  "count": 3,
-  "limit": 25,
-  "offset": 0,
-  "items": [
-    {
-      "href": "https://api.bsale.com.pe/v1/coins/3.json",
-      "id": 3,
-      "name": "Dolar",
-      "symbol": "USD",
-      "decimals": 2,
-      "totalRound": 0
-    },
-    {
-      "href": "https://api.bsale.com.pe/v1/coins/1.json",
-      "id": 1,
-      "name": "Peso Chileno",
-      "symbol": "$",
-      "decimals": 0,
-      "totalRound": 0
-    },
-    {
-      "href": "https://api.bsale.com.pe/v1/coins/2.json",
-      "id": 2,
-      "name": "UF",
-      "symbol": "(UF)",
-      "decimals": 2,
-      "totalRound": 0
-    }
-  ]
+    "href": "https://api.bsale.com.pe/v1/coins.json",
+    "count": 1,
+    "limit": 25,
+    "offset": 0,
+    "items": [
+        {
+            "href": "https://api.bsale.com.pe/v1/coins/1.json",
+            "id": 1,
+            "name": "Sol",
+            "symbol": "S/",
+            "decimals": 2,
+            "totalRound": 0
+        }
+    ]
 }
 ```
 ## GET una moneda
@@ -81,9 +65,9 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/coins/1.json",
   "id": 1,
-  "name": "Peso Chileno",
-  "symbol": "$",
-  "decimals": 0,
+  "name": "Sol",
+  "symbol": "S/",
+  "decimals": 2,
   "totalRound": 0
 }
 ```
