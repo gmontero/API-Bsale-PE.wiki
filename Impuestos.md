@@ -5,11 +5,11 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/taxes/1.json",
   "id": 1,
-  "name": "IVA",
-  "percentage": "19.0",
-  "forAllProducts": 0,
+  "name": "IGV",
+  "percentage": 18.0,
+  "forAllProducts": 1,
   "ledgerAccount": null,
-  "code": "14",
+  "code": 1000,
   "state": 0
 }
 ```
@@ -34,7 +34,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *expand*, permite expandir instancias y colecciones.
 - *name*, Permite filtrar por nombre del impuesto.
 - *percentage*, filtra por porcentaje de impuesto.
-- *code*, filtra código.
+- *code*, filtra por código.
 - *ledgeraccount*, filtra por cuenta contable.
 - *state*, boolean (0 o 1) indica si los impuestos están activos(0) inactivos(1).
 
@@ -54,21 +54,21 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
     {
       "href": "https://api.bsale.com.pe/v1/taxes/2.json",
       "id": 2,
-      "name": "Exento",
-      "percentage": "0.0",
-      "forAllProducts": 1,
+      "name": "EXONERADO",
+      "percentage": 0.0,
+      "forAllProducts": 0,
       "ledgerAccount": null,
-      "code": "0",
+      "code": 9997,
       "state": 0
     },
     {
       "href": "https://api.bsale.com.pe/v1/taxes/1.json",
       "id": 1,
-      "name": "IVA",
-      "percentage": "19.0",
-      "forAllProducts": 0,
+      "name": "IGV",
+      "percentage": 18.0,
+      "forAllProducts": 1,
       "ledgerAccount": null,
-      "code": "0",
+      "code": 1000,
       "state": 0
     }
   ]
@@ -83,11 +83,11 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 {
   "href": "https://api.bsale.com.pe/v1/taxes/1.json",
   "id": 1,
-  "name": "IVA",
-  "percentage": "19.0",
-  "forAllProducts": 0,
+  "name": "IGV",
+  "percentage": 18.0,
+  "forAllProducts": 1,
   "ledgerAccount": null,
-  "code": "0",
+  "code": 1000,
   "state": 0
 }
 ```
