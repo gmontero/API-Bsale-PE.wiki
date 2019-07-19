@@ -116,7 +116,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 * `GET /v1/documents.json` retorna todos los documentos.
 
-####Parametros
+#### Parámetros
 
 - *limit*, limita la cantidad de items de una respuesta JSON, por defecto el limit es 25, el máximo permitido es 50.
 - *offset*, permite paginar los items de una respuesta JSON, por defecto el offset es 0.
@@ -137,7 +137,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *referencenumber*, filtra documentos por el folio de una referencia (ej. el folio de una orden de compra).
 - *state*, boolean (0 o 1) indica si los documentos están activos(0) inactivos (1).
 
-####Ejemplos
+#### Ejemplos
 
 * `GET /v1/documents.json?limit=10&offset=0`
 * `GET /v1/documents.json?fields=[number,totalAmount]`
@@ -151,7 +151,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 * `GET /v1/documents.json?referencenumber=123`
 * `GET /v1/documents.json?referencecode=801&referencenumber=123`
 
-####Respuesta
+#### Respuesta
 ```json
 {
   "href": "https://api.bsale.com.pe/v1/documents.json",
@@ -351,15 +351,15 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 * `GET /v1/documents/421.json` retorna un documento específico.
 
-####Parametros
+#### Parámetros
 
 - *expand*, permite expandir instancias y colecciones.
 
-####Ejemplos
+#### Ejemplos
 
 * `GET /v1/documents/421.json?expand=[document_type,office]`
 
-####Respuesta
+#### Respuesta
 ```json
 {
   "href": "https://api.bsale.com.pe/v1/documents/421.json",
@@ -430,7 +430,7 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 * `GET /v1/documents/summary.json` retorna resumen.
 
-####Parametros
+#### Parámetros
 
 - *limit*, limita la cantidad de items de una respuesta JSON, si no se envía el limit es 25.
 - *offset*, permite paginar los items de una respuesta JSON, si no se envía el offset es 0.
@@ -440,14 +440,14 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 - *generationdaterange*, filtra por rango de fecha de generación.
 - *perdocument*, Boolean (0 o 1) indica si el resultado lo agrupa por documento.
 
-####Ejemplos
+#### Ejemplos
 
 * `GET /v1/documents.json?limit=10&offset=0`
 * `GET /v1/documents/summary.json?emissiondaterange=[1404187200,1406779200]`
 * `GET /v1/documents/summary.json?generationdaterange=[1404187200,1406779200]`
 * `GET /v1/documents/summary.json?perdocument=1`
 
-####Respuesta
+#### Respuesta
 ```json
 [
   {
@@ -683,11 +683,11 @@ Al realizar una petición HTTP, el servicio retornara un JSON con la siguiente e
 
 Entrega los costos asociados a una venta solo si los productos fueron despachados (entregados).
 
-####Parametros
+#### Parámetros
 
 - *documentid*, filtra por el id del documento.
 
-####Ejemplos
+#### Ejemplos
 
 * `GET /v1/documents/costs.json?documentid=145071`
 
@@ -794,11 +794,11 @@ Entrega los costos asociados a una venta solo si los productos fueron despachado
 
 * `GET /v1/documents/count.json`
 
-####Parametros
+#### Parámetros
 
 - *state*, permite filtrar por estado, activos (0) inactivos (1).
 
-####Respuesta
+####  Respuesta
 ```json
 {
   "count": 1449
@@ -1111,7 +1111,7 @@ En el caso de necesitar agregar atributos adicionales al documento, se necesita 
   ]
 }
 ```
-####Respuesta
+#### Respuesta
 ```json
 {
   "urlTimbre": "http://s3.amazonaws.com/bsale/timbres/T33_F933.png",
